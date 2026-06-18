@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — "field ledger" theme */
+  --color-paper: #f6f2e9;
+  --color-paper-dark: #ece4d4;
+  --color-surface: #fffdf8;
+  --color-ink: #232821;
+  --color-ink-soft: #6b6258;
+  --color-line: #ddd3c0;
+
+  --color-forest: #2f4a3e;
+  --color-forest-light: #3e6151;
+  --color-clay: #d9764a;
+  --color-clay-light: #f0a87d;
+  --color-sage: #a8b5a0;
+  --color-gold: #d4a24e;
+
+  --color-danger: #b1473b;
+  --color-danger-light: #f3ddd8;
+
+  /* Category accent colors */
+  --color-cat-food: #d9764a;
+  --color-cat-transport: #4a7b9d;
+  --color-cat-utilities: #d4a24e;
+  --color-cat-entertainment: #8e6c9b;
+  --color-cat-shopping: #5e8c6a;
+  --color-cat-health: #c0584f;
+  --color-cat-housing: #6f8faf;
+  --color-cat-education: #b98d4b;
+  --color-cat-travel: #4f9c8a;
+  --color-cat-other: #9a948a;
+
+  /* Type */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle paper texture via layered dots */
+  .paper-texture {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(35, 40, 33, 0.045) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  /* Tabular figures everywhere money appears */
+  .ledger-amount {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--color-clay-light);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  .double-rule {
+    border-top: 1px solid var(--color-ink);
+    border-bottom: 3px solid var(--color-ink);
+    padding-top: 0.4rem;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-line);
+    border-radius: 999px;
+  }
+
+  .expense-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "title amount"
+      "meta meta"
+      "actions actions";
+    gap: 0.625rem 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .expense-row {
+      grid-template-columns: 92px 1fr 150px 130px auto;
+      grid-template-areas: "date title category amount actions";
+      align-items: center;
+      gap: 1rem;
+    }
+  }
+}
+
+/* Modal / toast animations */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.18s ease-out;
+}
+.animate-slide-up {
+  animation: slide-up 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-toast-in {
+  animation: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-toast-in {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
